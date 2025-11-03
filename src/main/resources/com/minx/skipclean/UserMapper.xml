@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 对应UserMapper接口 -->
+<mapper namespace="com.minx.skipclean.mapper.UserMapper">
+
+    <!-- 新增用户 -->
+    <insert id="insert" parameterType="com.minx.skipclean.entity.User">
+        INSERT INTO user (
+            username, password, email, phone, status, create_time, update_time
+        ) VALUES (
+                     #{username}, #{password}, #{email}, #{phone}, #{status}, NOW(), NOW()
+                 )
+    </insert>
+
+    <!-- 根据用户名查询 -->
+    <select id="selectByUsername" parameterType="String" resultType="com.minx.skipclean.entity.User">
+        SELECT * FROM user WHERE username = #{username} AND status = 1
+    </select>
+
+    <!-- 根据邮箱查询 -->
+    <select id="selectByEmail" parameterType="String" resultType="com.minx.skipclean.entity.User">
+        SELECT * FROM user WHERE email = #{email}
+    </select>
+
+    <!-- 更新最后登录时间 -->
+    <update id="updateLastLoginTime" parameterType="Long">
+        UPDATE user
+        SET last_login_time = NOW(), update_time = NOW()
+        WHERE id = #{userId}
+    </update>
+</mapper>
