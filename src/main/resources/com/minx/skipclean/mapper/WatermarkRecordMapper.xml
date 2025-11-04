@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.minx.skipclean.mapper.WatermarkRecordMapper">
+
+    <!-- 修复：添加自增主键回显配置 useGeneratedKeys + keyProperty + keyColumn -->
+    <insert id="insert"
+            parameterType="com.minx.skipclean.entity.WatermarkRecord"
+            useGeneratedKeys="true"
+            keyProperty="id"
+            keyColumn="id">
+        INSERT INTO watermark_record (
+            user_id, original_filename, mask_filename, file_size,
+            image_width, image_height, process_status, create_time, update_time
+        ) VALUES (
+                     #{userId}, #{originalFilename}, #{maskFilename}, #{fileSize},
+                     #{imageWidth}, #{imageHeight}, #{processStatus}, NOW(), NOW()
+                 )
+    </insert>
+
+        <!-- 更新处理状态（无需修改） -->
+<update id="updateStatusById" parameterType="com.minx.skipclean.entity.WatermarkRecord">
+UPDATE watermark_record
+SET
+    process_status = #{processStatus},
+    result_filename = #{resultFilename},
+    process_time = #{processTime},
+    error_msg = #{errorMsg},
+    update_time = NOW()
+WHERE id = #{id}
+</update>
+
+        <!-- 根据ID查询记录（无需修改） -->
+<select id="selectById" parameterType="Long" resultType="com.minx.skipclean.entity.WatermarkRecord">
+SELECT * FROM watermark_record WHERE id = #{id}
+</select>
+        </mapper>

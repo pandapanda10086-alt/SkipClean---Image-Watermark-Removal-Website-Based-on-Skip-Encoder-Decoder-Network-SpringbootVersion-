@@ -1,0 +1,36 @@
+server:
+  port: 8060
+  tomcat:
+    connection-timeout: 3000000  # 3000秒（50分钟），原3000000是50分钟，保持一致即可
+    keep-alive-timeout: 3000000  # 3000秒，与连接超时同步
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 新增 allowPublicKeyRetrieval=true 解决连接报错，同时延长数据库超时
+    url: jdbc:mysql://localhost:3306/skipclean?useSSL=false&useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&connectTimeout=3000000&socketTimeout=3000000
+    username: root
+    password: 123456
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+      enabled: true
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.minx.skipclean.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    default-fetch-size: 100
+    default-statement-timeout: 3000  # SQL执行超时设为3000秒（原30秒）
+
+file:
+  upload:
+    temp-path: D:/skipclean/upload/temp/
+    result-path: D:/skipclean/upload/result/
+
+python:
+  service:
+    url: http://localhost:8000/remove-watermark

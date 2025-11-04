@@ -2,6 +2,7 @@ package com.minx.skipclean.mapper;
 
 import com.minx.skipclean.entity.User;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 用户用户表的Mapper接口
@@ -19,9 +20,9 @@ public interface UserMapper {
     /**
      * 根据用户名查询用户（登录用）
      * @param username 用户名
-     * @return 用户实体（包含密码等信息，无则返回null）
+     * @return 用户实体
      */
-    User selectByUsername(String username);
+    User selectByUsername(@Param("username") String username);  // 添加注解
 
     /**
      * 根据邮箱查询用户（注册时判断邮箱是否已存在）
